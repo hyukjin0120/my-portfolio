@@ -1,0 +1,10 @@
+portfolio-bar{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;box-sizing:border-box;position:relative;z-index:2;padding:.55rem max(1rem,3vw);background:#173b39;color:white;font:500 14px/1.5 system-ui,"Malgun Gothic",sans-serif;letter-spacing:0}
+portfolio-bar a,portfolio-bar button{font:inherit;color:white;text-decoration:none;text-shadow:none;letter-spacing:0;box-shadow:none;width:auto;height:auto;margin:0;background:transparent}
+portfolio-bar a{border:0;padding:.22rem 0}portfolio-bar a:hover{text-decoration:underline;color:#edffb8}
+portfolio-bar span{margin-inline-start:auto;color:#d1e6dd;font-size:.85rem}
+portfolio-bar button{border:1px solid #82a59a;border-radius:.4rem;padding:.25rem .65rem;cursor:pointer}
+portfolio-bar button:hover{background:#254f49;color:white;border-color:white}
+portfolio-bar :focus-visible{outline:2px solid #d8f999;outline-offset:3px}
+html[data-demo=movelog] portfolio-bar{padding-left:max(5.7rem,8vw)}
+@media(max-width:680px){portfolio-bar{gap:.65rem;padding:.45rem .7rem}portfolio-bar span{display:none}portfolio-bar button{margin-left:auto}html[data-demo=movelog] portfolio-bar{padding-left:.7rem}}
+@media print{portfolio-bar{display:none}}

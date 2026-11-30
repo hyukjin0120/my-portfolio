@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko" data-demo="movelog">
+<head>
+<meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3978eb">
+  <meta name="description" content="나의 운동 계획과 실제 기록을 한눈에. 월간 달력, 운동별 컬러 라벨, 주간 운동 일지와 반복 루틴을 관리하세요.">
+  <title>MOVELOG · 나의 운동 플래너</title>
+  <link rel="stylesheet" href="movelog.css"><link rel="stylesheet" href="../../assets/demo.css"><link rel="icon" href="../../assets/mark.svg"><script src="swim-data.js" defer></script><script src="movelog.js" defer></script><script src="../../assets/demo.js" defer></script></head>
+<body>
+  <aside class="rail" aria-label="주요 메뉴">
+    <a class="brand-mark" href="#" aria-label="MOVELOG 홈">m<span>·</span></a>
+    <nav>
+      <button class="rail-btn active" data-action="calendar" aria-label="운동 달력" title="운동 달력"><svg><use href="#i-calendar"></use></svg></button>
+      <button class="rail-btn" data-action="journal" aria-label="운동 다이어리" title="운동 다이어리"><svg><use href="#i-journal"></use></svg></button>
+      <button class="rail-btn" data-action="routines" aria-label="반복 루틴 관리" title="반복 루틴 관리"><svg><use href="#i-repeat"></use></svg></button>
+      <button class="rail-btn" data-action="categories" aria-label="운동 라벨 관리" title="운동 라벨 관리"><svg><use href="#i-tag"></use></svg></button>
+    </nav>
+    
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <a href="#" class="wordmark">MOVELOG<span>나의 운동 기록</span></a>
+      <div class="top-actions"><span class="save-state" id="saveState"><svg><use href="#i-check-circle"></use></svg>자동 저장 중</span></div>
+    </header>
+    <main>
+      <section class="page-heading">
+        <div><p class="eyebrow">MAKE YOUR NEXT MOVE</p><h1>나의 운동 플래너<span class="title-dot">.</span></h1><p class="intro">계획하고, 움직이고, 나의 페이스를 기록하세요.</p></div>
+        <div class="heading-actions"><button class="btn secondary" data-action="routines"><svg><use href="#i-repeat"></use></svg>반복 루틴</button><button class="btn" type="button" id="newLinkedLesson">강습 추가</button><button class="btn primary" data-action="add"><svg><use href="#i-plus"></use></svg>운동 추가</button></div>
+      </section>
+      
+      <section class="overview" id="overview" aria-label="월간 운동 요약"></section>
+      <div class="planner-layout" id="calendarSection">
+        <section class="panel calendar-panel" aria-labelledby="calendarHeading">
+          <div class="panel-toolbar"><div class="month-nav"><h2 id="calendarHeading"></h2><div class="nav-buttons"><button class="icon-btn" data-action="prevMonth" aria-label="이전 달"><svg><use href="#i-left"></use></svg></button><button class="icon-btn" data-action="nextMonth" aria-label="다음 달"><svg><use href="#i-right"></use></svg></button></div><button class="btn today-btn" data-action="today">오늘</button></div><span class="calendar-view">월간 달력</span></div>
+          <div class="calendar-filters" id="calendarFilters" aria-label="운동별 필터"></div>
+          <div class="calendar-scroll"><div class="calendar-weekdays" aria-hidden="true"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="saturday">토</span><span class="sunday">일</span></div><div class="calendar-grid" id="calendarGrid" aria-label="운동 달력"></div></div>
+          <div class="calendar-footer"><span><i class="legend-check">✓</i>완료한 운동</span><span><svg><use href="#i-repeat"></use></svg>요일 반복</span><span class="calendar-hint">세부항목(시작시간) 실제/목표 · 분</span></div>
+        </section>
+        <aside class="panel summary-panel" aria-labelledby="summaryHeading">
+          <div class="summary-title"><h2 id="summaryHeading">운동 리포트</h2><svg><use href="#i-chart"></use></svg></div>
+          <div class="segmented" id="summaryTabs" aria-label="집계 기간"><button data-action="summaryWeek" class="active" aria-pressed="true">선택 주</button><button data-action="summaryMonth" aria-pressed="false">이번 달</button></div>
+          <div id="summaryContent"></div>
+          <button class="manage-labels" data-action="categories"><svg><use href="#i-tag"></use></svg>운동 라벨 관리<svg><use href="#i-settings"></use></svg></button>
+        </aside>
+      </div>
+      <section class="journal-section" id="journalSection" aria-labelledby="journalHeading">
+        <div class="section-heading"><div><div class="section-title-row"><h2 id="journalHeading">운동 다이어리</h2><span class="pill" id="diaryCount"></span></div><p>날짜를 고르고, 그날 할 운동을 하나씩 적어보세요.</p></div><div class="diary-date-nav"><button class="icon-btn" data-action="prevDay" aria-label="전날"><svg><use href="#i-left"></use></svg></button><input type="date" id="diaryDate" aria-label="운동 다이어리 날짜"><button class="icon-btn" data-action="nextDay" aria-label="다음 날"><svg><use href="#i-right"></use></svg></button><button class="btn today-btn" data-action="today">오늘</button></div></div>
+        <div class="panel diary-panel"><nav class="diary-week-strip" id="diaryWeekStrip" aria-label="이번 주 날짜 선택"></nav><div id="diaryBody"></div></div>
+      </section>
+      <footer class="page-footer"><span>운동 기록은 이 브라우저에 저장됩니다.<svg><use href="#i-shield"></use></svg>기록은 브라우저에 저장됩니다. 파일 자동저장을 연결하면 이 HTML에도 기록됩니다.</span><span>EVERY MOVE COUNTS.</span></footer>
+    </main>
+  </div>
+  
+<dialog id="linkedLessonDialog" class="lesson-popup" aria-labelledby="linkedLessonTitle"><form id="linkedLessonForm"><div class="dialog-header"><h2 id="linkedLessonTitle">수영 레슨</h2><button type="button" class="icon-btn close-dialog" aria-label="닫기"><svg><use href="#i-close"></use></svg></button></div><div class="dialog-body"><p class="lesson-popup-caption">강습일지와 연결된 기록입니다. 여기서 저장하면 강습일지와 MOVELOG의 날짜·시간·내용이 함께 반영됩니다.</p><div class="lesson-popup-meta"><label class="field">강습 날짜<input type="date" name="date" required></label><label class="field">시작시간<input type="time" name="start" step="60" required></label><label class="field">종료시간<input type="time" name="end" step="60" required></label></div><label class="field">강습 장소<input name="place" maxlength="1000"></label><div class="lesson-popup-notes"><label class="field">강습일지<textarea name="notes" rows="13"></textarea></label><label class="field">나의 훈련일지<textarea name="training" rows="13"></textarea></label></div><p class="lesson-popup-status" id="linkedLessonStatus" role="status"></p></div><div class="dialog-footer"><button type="button" class="text-btn" id="removeLinkedLesson">강습 삭제</button><button type="button" class="btn secondary" id="linkedLessonReload">최신 기록 불러오기</button><div class="footer-spacer"></div><button type="button" class="btn secondary close-dialog">닫기</button><button type="submit" class="btn primary" id="linkedLessonSave">강습일지와 함께 저장</button></div></form></dialog>
+<dialog id="editorDialog" class="editor-dialog" aria-labelledby="editorTitle"><form id="sessionForm">
+    <div class="dialog-header"><div><p class="eyebrow" id="editorEyebrow">PLAN YOUR MOVE</p><h2 id="editorTitle">운동 추가</h2></div><button type="button" class="icon-btn close-dialog" aria-label="닫기"><svg><use href="#i-close"></use></svg></button></div>
+    <div class="dialog-body">
+      <div class="form-row"><label class="field">운동 라벨<select name="categoryId" id="sessionCategory" required></select></label><button type="button" class="btn secondary label-add-btn" data-action="inlineCategory"><svg><use href="#i-plus"></use></svg>라벨 추가</button></div>
+      <input type="hidden" name="title">
+      <div class="form-row"><label class="field">날짜<input type="date" name="date" required></label><label class="field">시작 시간 <span class="optional">선택</span><input type="time" name="time"></label></div>
+      <div class="form-row"><label class="field">전체 목표 시간 <span class="optional">분</span><input type="number" name="planned" min="0" max="1440" step="1" inputmode="numeric" required value="60"></label><label class="field" id="actualField">전체 실제 시간 <span class="optional">분</span><input type="number" name="actual" min="0" max="1440" step="1" inputmode="numeric" required value="0"></label></div>
+      <section class="subitem-editor" id="partEditor" aria-label="세부항목별 시간"><div class="subitem-editor-head"><h3>이 운동에서 한 세부항목 · 선택</h3><button type="button" data-action="editSessionLabel">라벨 · 항목 수정</button></div><div id="partRows"></div><div class="part-editor-actions"><select id="partChoice" aria-label="추가할 세부항목"></select><button type="button" class="btn secondary" id="addPartButton" data-action="addSessionPart">항목 추가</button><button type="button" class="btn secondary" id="loadAllParts" data-action="loadSessionParts">전체 불러오기</button></div><p class="part-hint" id="partHint"></p><p class="part-total" id="partTotal"></p></section>
+      <label class="field" id="statusField">기록 상태<select name="status"><option value="planned">계획 · 진행 중</option><option value="done">운동 완료</option><option value="skipped">쉬어가기</option></select></label>
+      <div class="repeat-block" id="repeatBlock"><label class="switch-row"><span><svg><use href="#i-repeat"></use></svg><b>요일별 반복</b><small>선택한 요일에 매주 고정해요</small></span><input type="checkbox" name="repeat" role="switch" aria-label="요일별 반복"><span class="switch-track" aria-hidden="true"></span></label><div id="repeatOptions" hidden><p class="field-caption">반복할 요일</p><div class="weekday-picks" id="weekdayPicks"></div><label class="field end-date">반복 종료일 <span class="optional">비워두면 계속 반복</span><input type="date" name="end"></label><p class="form-help">같은 세부항목도 시작시간을 다르게 지정해 별도 루틴으로 추가할 수 있어요. 실제 시간은 날짜별로 기록하세요.</p></div></div>
+      <div id="occurrenceNotice" class="form-notice" hidden><svg><use href="#i-repeat"></use></svg><span>이 날짜의 일정만 수정합니다. 매주 반복되는 내용은 <button type="button" data-action="editWholeRoutine">반복 루틴 수정</button>에서 바꿀 수 있어요.</span></div>
+      <label class="field">메모 <span class="optional">선택</span><textarea name="note" rows="3" maxlength="2000" placeholder="운동 구성, 거리, 세트 수, 컨디션 등을 자유롭게 적어주세요."></textarea></label>
+      <p class="form-error" id="sessionError" role="alert" hidden></p>
+    </div><div class="dialog-footer"><button type="button" class="btn danger-text" id="deleteSessionBtn" hidden><svg><use href="#i-trash"></use></svg>삭제</button><div class="footer-spacer"></div><button type="button" class="btn secondary close-dialog">취소</button><button type="submit" class="btn primary">저장하기</button></div>
+  </form></dialog>
+  <dialog id="managerDialog" class="manager-dialog" aria-labelledby="managerTitle"><div class="dialog-header"><div><p class="eyebrow" id="managerEyebrow">YOUR TRAINING</p><h2 id="managerTitle"></h2></div><button class="icon-btn close-dialog" aria-label="닫기"><svg><use href="#i-close"></use></svg></button></div><div class="dialog-body" id="managerBody"></div></dialog>
+  <dialog id="categoryDialog" class="category-dialog" aria-labelledby="categoryTitle"><form id="categoryForm"><div class="dialog-header"><h2 id="categoryTitle">운동 라벨 추가</h2><button type="button" class="icon-btn close-dialog" aria-label="닫기"><svg><use href="#i-close"></use></svg></button></div><div class="dialog-body"><label class="field">라벨 이름<input name="name" maxlength="50" placeholder="예: 수영, 주짓수, 러닝" required></label><label class="field">주간 전체 목표<span class="optional">분 · 0이면 항목 목표 합계</span><input type="number" name="weeklyGoal" min="0" max="10080" step="1" value="0" required></label><span class="field-caption">라벨 색상</span><div class="color-picks" id="colorPicks"></div><label class="custom-color">직접 고르기<input type="color" name="color" value="#3978eb" aria-label="라벨 색상 직접 선택"></label><div class="label-preview" id="labelPreview"></div><section class="category-item-section"><div class="category-item-title"><span>라벨의 세부항목</span><button type="button" class="btn secondary small" data-action="newSubitem">＋ 항목 추가</button></div><div id="categorySubitems"></div><p class="category-item-help">1회 목표는 새 운동을 만들 때의 기본 시간입니다. 주간 목표는 리포트에서 비교할 시간이며, 0이면 해당 주의 달력 계획 합계를 사용합니다.<br>항목을 숨겨도 기존 운동 기록과 시간은 유지됩니다.</p></section><p class="form-error" id="categoryError" role="alert" hidden></p></div><div class="dialog-footer"><button type="button" class="btn secondary close-dialog">취소</button><button type="submit" class="btn primary">저장하기</button></div></form></dialog>
+  <dialog id="confirmDialog" class="confirm-dialog" aria-labelledby="confirmTitle"><div class="dialog-header"><h2 id="confirmTitle"></h2><button class="icon-btn close-dialog" aria-label="닫기"><svg><use href="#i-close"></use></svg></button></div><div class="dialog-body" id="confirmBody"></div><div class="dialog-footer"><button class="btn secondary close-dialog">취소</button><button class="btn primary" id="confirmAccept">확인</button></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="i-calendar" viewbox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"></rect><path d="M7 3v4m10-4v4M3 11h18m-14 4h2m4 0h2m-8 3h2"></path></symbol>
+    <symbol id="i-journal" viewbox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 3v18m4-13h4m-4 4h4m-4 4h3"></path></symbol>
+    <symbol id="i-repeat" viewbox="0 0 24 24"><path d="m17 2 4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4m14-1v2a3 3 0 0 1-3 3H3"></path></symbol>
+    <symbol id="i-tag" viewbox="0 0 24 24"><path d="m20 13-7 7a2 2 0 0 1-3 0l-7-7V3h10l7 7a2 2 0 0 1 0 3Z"></path><circle cx="7.5" cy="7.5" r="1"></circle></symbol>
+    <symbol id="i-database" viewbox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"></path></symbol>
+    <symbol id="i-download" viewbox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"></path></symbol>
+    <symbol id="i-upload" viewbox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4"></path></symbol>
+    <symbol id="i-plus" viewbox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></symbol>
+    <symbol id="i-check" viewbox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></symbol>
+    <symbol id="i-check-circle" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 3 3 5-6"></path></symbol>
+    <symbol id="i-left" viewbox="0 0 24 24"><path d="m14 6-6 6 6 6"></path></symbol>
+    <symbol id="i-right" viewbox="0 0 24 24"><path d="m10 6 6 6-6 6"></path></symbol>
+    <symbol id="i-close" viewbox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"></path></symbol>
+    <symbol id="i-chart" viewbox="0 0 24 24"><path d="M4 3v18h17M9 16v-4m5 4V8m5 8V4"></path></symbol>
+    <symbol id="i-settings" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="8" cy="6" r="2"></circle><circle cx="16" cy="12" r="2"></circle><circle cx="10" cy="18" r="2"></circle></symbol>
+    <symbol id="i-trash" viewbox="0 0 24 24"><path d="M3 6h18m-12 0V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"></path></symbol>
+    <symbol id="i-clock" viewbox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></symbol>
+    <symbol id="i-dumbbell" viewbox="0 0 24 24"><path d="m6 6 12 12m-14-8 6-6m4 16 6-6M2 8l6-6m8 20 6-6"></path></symbol>
+    <symbol id="i-flame" viewbox="0 0 24 24"><path d="M13 3c1 5-3 5-3 9 0 2 2 3 3 1 1-1 1-3 1-3 4 4 6 6 4 9-3 4-11 3-12-2-1-5 3-7 3-7 0 3 1 3 1 3-1-6 3-7 3-10Z"></path></symbol>
+    <symbol id="i-shield" viewbox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"></path><path d="m8 12 3 3 5-6"></path></symbol>
+    <symbol id="i-edit" viewbox="0 0 24 24"><path d="m16 3 5 5-12 12H4v-5L16 3Zm-3 3 5 5"></path></symbol>
+    <symbol id="i-more" viewbox="0 0 24 24"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></symbol>
+    <symbol id="i-wave" viewbox="0 0 24 24"><path d="M2 16c3-4 4 4 7 0s4 4 7 0 4 4 6 0M7 10l4-4 4 4h4M11 6 8 4"></path><circle cx="18" cy="5" r="2"></circle></symbol>
+  </defs></svg>
+</body>
+</html>

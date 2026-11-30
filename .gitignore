@@ -1,0 +1,15 @@
+# Local configuration, databases and personal exports
+.env
+.env.*
+*.log
+*.bak
+*.tmp
+*.zip
+*.sqlite*
+.project-data/
+.sync-backups/
+.config-backups/
+__pycache__/
+node_modules/
+Thumbs.db
+.DS_Store

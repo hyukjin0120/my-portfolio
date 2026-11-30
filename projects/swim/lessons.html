@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ko" data-demo="lessons"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수영 강습일지</title>
+<link rel="stylesheet" href="lessons.css"><link rel="stylesheet" href="../../assets/demo.css"><link rel="icon" href="../../assets/mark.svg"><script src="swim-data.js" defer></script><script src="lessons.js" defer></script><script src="../../assets/demo.js" defer></script></head>
+<body><main>
+<div class="top"><div><div class="eyebrow">SWIMMING JOURNAL</div><h1>수영 강습일지</h1><p>배운 동작과 교정 포인트를 한 번의 강습마다 기록하세요.</p></div><div class="actions"><button id="add" class="primary">＋ 순번 추가</button></div></div>
+<section class="card" aria-label="강습 기록"><div class="bar"><span class="count" id="count"></span><span class="sort">최신 날짜순 · 같은 날짜는 시작시간순(늦은 시간 먼저)</span></div><div class="scroll"><table><thead><tr><th>순번</th><th>날짜</th><th>장소</th><th>시작시간</th><th>종료시간</th><th>강습 내용</th></tr></thead><tbody id="rows"></tbody></table></div><div class="empty" id="empty" hidden=""><strong>첫 강습을 기록해 보세요</strong>‘순번 추가’를 누르면 새 기록을 작성할 수 있어요.</div></section>
+<p class="foot"><span class="status" id="status" role="status">자동 저장됨</span><br> 입력한 강습은 MOVELOG의 같은 날짜에 표시됩니다.</p>
+</main>
+</body></html>

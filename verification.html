@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="MY PROJECT HUB 공개본의 재현 가능한 데이터 검사 결과와 아직 확인하지 못한 브라우저 검증 범위입니다."><title>기능 검증 기록 · MY PROJECT HUB</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="assets/portfolio.css"></head>
+<body>
+<a class="skip" href="#results">검증 결과로 건너뛰기</a>
+<header class="mast"><div class="container"><a class="brand" href="./"><img src="assets/mark.svg" width="33" height="33" alt="">MY PROJECT HUB</a><nav aria-label="주요 메뉴"><a href="./#projects">프로젝트</a><a href="hub/">통합 허브</a></nav></div></header>
+<main class="container report" id="results">
+  <p class="kicker">VERIFICATION RECORD</p><h1>기능 검증 기록</h1>
+  <p>같은 입력에 같은 결과가 나오는지, 연결된 기록이 함께 바뀌는지 검사했습니다. 아래 결과는 공개본의 실제 소스와 가상 데이터로 재현할 수 있습니다.</p>
+  <p class="report-date">검사일 <time datetime="2026-11-30">2026년 11월 30일</time> · Node.js 24 / Python 3.15 · Windows</p>
+  <dl class="report-summary"><div><dt>소스·데이터 검사</dt><dd>24개 통과</dd></div><div><dt>서버 응답 처리</dt><dd>6개 통과</dd></div><div><dt>브라우저·모바일</dt><dd>확인 대기</dd></div></dl>
+
+  <aside class="verification-note" aria-label="검증 범위"><h2>검증 범위</h2><p>데이터 검사는 JavaScript 함수를 격리 실행하고, 저장 공간을 메모리로 모사했습니다. 서버 검사는 네트워크 연결 없이 요청 처리 함수에 HTTP 요청을 전달했습니다. 실제 브라우저의 클릭, 탭 간 이벤트 전달, 새로고침 후 저장 유지와 모바일 화면을 확인한 결과는 아닙니다.</p><p>로컬 미리보기 주소는 연결 시간 초과로 열리지 않았습니다. 실제 화면 검증과 외부 배포는 아직 수행하지 않았습니다.</p></aside>
+
+  <section aria-labelledby="data-heading"><h2 id="data-heading">연동과 계산</h2>
+  <div class="report-table" role="region" aria-label="데이터 검증 결과" tabindex="0"><table><thead><tr><th scope="col">영역</th><th scope="col">입력·검사 조건</th><th scope="col">확인한 결과</th></tr></thead><tbody>
+    <tr><th scope="row">채용 세 화면</th><td>기업명·답변 변경 후 직렬화하여 다시 읽기. 수동 공고와 기업 연결.</td><td>공고 식별자로 같은 기업명과 답변 유지. 중복 공고 ID 거부.</td></tr>
+    <tr><th scope="row">수영 양방향 편집</th><td>10:00–10:50 강습 추가 후 MOVELOG 편집 방식으로 종료 시각·메모 변경.</td><td>50분 운동이 한 번 생성됨. 11:00 종료로 수정하면 강습 원장도 60분으로 변경.</td></tr>
+    <tr><th scope="row">수영 삭제·충돌</th><td>강습 삭제, 같은 기록의 오래된 수정, 서로 다른 기록의 동시 수정.</td><td>연결 운동만 삭제하고 일반 운동 보존. 같은 기록의 충돌 거부. 다른 기록의 변경 병합.</td></tr>
+    <tr><th scope="row">강습 연속 저장</th><td>다른 탭을 모사해 두 번째 강습을 수정한 뒤, 첫 강습을 연속 자동 저장.</td><td>다른 강습의 최신 메모 보존. 이전 내용으로 돌아가는 오류 수정 후 재검사 통과.</td></tr>
+    <tr><th scope="row">DAYNOTE 시간 계산</th><td>23:50–이튿날 00:10, 00:00–00:30, 02:50–03:00. 일요일의 자정 넘김.</td><td>각각 20·30·10분. 자정 넘김은 기록을 시작한 날짜의 주간 합계에 한 번 포함.</td></tr>
+    <tr><th scope="row">기준계획·목표</th><td>60분 계획 중 20분 덮어쓰기, 선택 항목만 지우기, 기준계획 두 번 가져오기.</td><td>남은 구간 보존. 중복 시간 추가 없음. 기본 목표 변경은 오늘·미래 계획에 반영하고 과거 목표 보존.</td></tr>
+    <tr><th scope="row">여행 예산</th><td>예산 4,200엔에서 실제 교통비를 2,600엔으로 변경.</td><td>실제 지출 2,600엔·남은 예산 1,600엔. 저장 모사 후 재실행해 같은 금액 유지. 음수 입력 거부.</td></tr>
+    <tr><th scope="row">저장·초기화</th><td>다른 도구의 키를 남긴 상태로 수영·여행 샘플 초기화. 저장 공간 사용 불가 모사.</td><td>다른 도구의 데이터 보존. 수영은 저장 불가 상태를 반환하고, 채용 초기화는 화면 내에서 계속 동작.</td></tr>
+  </tbody></table></div></section>
+
+  <section aria-labelledby="static-heading"><h2 id="static-heading">정적 공개본과 응답 처리</h2>
+  <ul class="report-list"><li>8개 목록의 상대경로, HTML의 연결 파일·내부 앵커·ID 중복 검사 통과. 공개 JavaScript 11개 구문 검사 통과.</li><li>공개 파일을 모두 읽어 알려진 개인 식별 문자열·연락처 형식·개인용 서버 주소를 검사했습니다. 개인용 사례 라벨 한 곳을 제거했습니다. 이 검사는 개인정보가 전혀 없음을 보증하는 전수 심사와는 범위가 다릅니다.</li><li>미리보기 요청 처리 검사 6개 통과: 공개 파일 응답, 폴더 이동, 비공개 파일 차단, 상위 경로 접근 차단, HEAD·문자 인코딩, 저장소 하위 경로 처리.</li></ul>
+  </section>
+
+  <section aria-labelledby="browser-heading"><h2 id="browser-heading">브라우저에서 남은 확인</h2><p>다음 작업은 실제 화면에서 확인한 뒤 결과를 추가해야 합니다.</p>
+  <ol class="report-list"><li><a href="hub/">통합 허브</a>에서 검색·즐겨찾기·허브 안 실행이 작동하는지 확인합니다.</li><li><a href="projects/career/index.html#companies">지원기업</a>에서 이름을 변경하고 채용달력·자기소개서·새로고침 후 같은 이름이 보이는지 확인합니다.</li><li><a href="projects/swim/lessons.html">강습일지</a>와 <a href="projects/swim/movelog.html">MOVELOG</a>를 서로 다른 탭에 열어 추가·수정·삭제와 충돌 안내를 확인합니다.</li><li><a href="projects/daynote/index.html">DAYNOTE</a>에서 자정 넘김·계획 가져오기·드래그 채우기와 지우기를 확인합니다.</li><li><a href="projects/travel/index.html">여행계획</a>에서 예산 변경·날짜 삭제·샘플 초기화의 화면 반영을 확인합니다.</li><li>1440×900과 390×844 화면에서 메뉴·표·편집창을 조작하고 가로 넘침과 입력 가능 여부를 확인합니다. 실제 모바일 기기와 배포 주소의 검증은 별도로 필요합니다.</li></ol></section>
+
+  <section aria-labelledby="repeat-heading"><h2 id="repeat-heading">다시 검사하기</h2><p>저장소 폴더에서 추가 패키지 설치 없이 실행합니다. 미리보기 서버를 먼저 실행할 필요는 없습니다.</p><pre><code>node scripts/verify.mjs
+py -3 -B scripts/verify_preview.py</code></pre><p>첫 명령은 소스·데이터 검사 24개, 두 번째 명령은 서버 요청 처리 검사 6개를 실행합니다. 자세한 파일 구성과 실행 방법은 저장소의 README에 정리했습니다.</p></section>
+</main><footer class="container footer"><strong>MY PROJECT HUB</strong><a href="./">포트폴리오로 돌아가기</a></footer>
+</body></html>
